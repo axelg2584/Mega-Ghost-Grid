@@ -1,0 +1,179 @@
+Application name
+Mega Ghost Grid
+
+
+Description
+Nine games of tic-tac-toe that form one giant game of tic-tac-toe. If one player wins one smaller game, they win that whole square for their team in the larger game. If the player wins 3 smaller games in a row, they win the whole game. Once a player has three of their icon on a smaller game, the next piece they play causes the oldest piece in that smaller game to disappear.
+
+Minimalistic - User Interface; User Experience
+Use only HTML/CSS/JS for this browser-based application
+Goal: To get three in a row in the smaller games and win three of those games in a row to win the whole game
+When a player wins a smaller game, the computer shows that player's icon over that square
+Make a clicking sound when each piece is dropped
+Make a mild victory sound when a player wins a smaller game.
+Make a big victory noise when a player wins the whole game
+
+
+
+
+
+
+
+Ai prompt:
+
+PROJECT: Mega Ghost Grid
+
+GOAL
+Create a browser-based game called "Mega Ghost Grid". It is a variation of Ultimate Tic-Tac-Toe consisting of 9 tic-tac-toe boards arranged in a 3x3 grid that together form one giant tic-tac-toe board.
+
+TECH STACK
+Use ONLY:
+- HTML
+- CSS
+- Vanilla JavaScript
+No frameworks.
+
+PROJECT FILE STRUCTURE
+
+/index.html
+/styles.css
+/script.js
+
+GAME RULES
+
+BOARD STRUCTURE
+- The main board is a 3x3 grid.
+- Each cell of the main grid contains a smaller 3x3 tic-tac-toe board.
+- There are 9 small boards total.
+
+PLAYERS
+- Two players on the same computer.
+- Player 1 uses "X".
+- Player 2 uses "O".
+- Players alternate turns.
+
+FORCED BOARD RULE
+- The position played inside a small board determines the board the next player must play in.
+Example:
+If a player places a mark in position (row 1 col 2) of a mini-board, the opponent must play in the mini-board located at (row 1 col 2) on the big board.
+
+- If the required mini-board is already won or full, the next player may play in any available mini-board.
+
+WINNING A SMALL BOARD
+- A small board is won when a player gets three in a row (horizontal, vertical, or diagonal).
+- When a player wins a small board:
+  - That board becomes disabled.
+  - A large overlay icon (X or O) appears over that mini-board.
+  - A mild victory sound plays.
+  - The board counts as that player's square in the larger board.
+
+WINNING THE MAIN GAME
+- The large board behaves like tic-tac-toe.
+- If a player wins 3 small boards in a row (horizontal, vertical, diagonal), they win the entire game.
+- When this happens:
+  - Play a big victory sound.
+  - Show a victory message overlay.
+  - Highlight the winning line.
+  - Disable further play.
+
+SPECIAL MECHANIC: GHOST PIECE AGING
+Each player may only have 3 active pieces inside a single mini-board.
+
+Rules:
+- If a player already has 3 pieces in a mini-board and they place another piece there:
+  - The oldest piece belonging to that player in that mini-board disappears.
+  - Then the new piece is placed.
+- Track piece order using timestamps or move order arrays.
+
+USER INTERFACE
+
+STYLE
+- Minimalistic
+- Soft pastel color palette
+- Clean grid layout
+- Thin borders
+- No clutter
+
+BOARD DESIGN
+- Big grid: 3x3 layout
+- Each mini-board: 3x3 grid
+- Clear visual separation between mini boards
+- Winning boards show a large faded X or O overlay.
+
+ANIMATIONS
+Implement smooth animations:
+- Piece fade-in when placed
+- Glow effect when a mini-board is won
+- Highlight the winning line
+- Slight scale animation when a move is played
+
+SOUND EFFECTS
+Use Web Audio API to generate simple tones.
+
+Events:
+1. Piece placed → short click tone
+2. Small board win → mild victory tone
+3. Game win → larger victory chord
+
+Do NOT load external audio files.
+
+GAME STATE MANAGEMENT
+
+Track:
+- currentPlayer
+- bigBoardState (9 positions)
+- miniBoardStates (9 boards with 9 cells each)
+- pieceHistory per player per mini-board
+- nextRequiredBoard
+- gameOver
+
+Implement functions:
+
+initGame()
+renderBoard()
+handleCellClick()
+switchPlayer()
+checkMiniBoardWin()
+checkBigBoardWin()
+removeOldestPiece()
+playClickSound()
+playSmallWinSound()
+playBigWinSound()
+resetGame()
+
+UI FEATURES
+
+Restart Button
+- Resets entire game state
+
+Scoreboard
+- Track wins for Player X
+- Track wins for Player O
+
+Victory Overlay
+- Shows winner
+- Includes "Play Again" button
+
+INTERACTION RULES
+- Clicking a valid cell places the current player's piece.
+- Invalid boards should appear visually dimmed.
+- The required mini-board should be highlighted.
+
+RESPONSIVENESS
+- Optimized for desktop browsers.
+- Center the game board on screen.
+- Maintain square board layout.
+
+CODE QUALITY
+- Write clean modular JavaScript.
+- Use event delegation where possible.
+- Avoid global variables except main game state.
+- Comment key logic clearly.
+
+OUTPUT
+Generate full working code for:
+- index.html
+- styles.css
+- script.js
+
+The result should be a playable Mega Ghost Grid game running entirely in the browser.
