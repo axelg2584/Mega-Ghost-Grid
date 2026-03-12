@@ -1,0 +1,69 @@
+:root{
+  --bg:#0f1724;
+  --panel:#0b1220;
+  --muted:#8b98a8;
+  --blue:#3aa0ff;
+  --red:#ff5a6a;
+  --glass: rgba(255,255,255,0.03);
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+  background: linear-gradient(180deg, #071021 0%, #0b1020 100%);
+  color:#e6eef8;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:24px;
+}
+.app{width:min(760px,96vw)}
+.title{margin:0 0 18px 0; font-weight:600; text-align:center}
+.players{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.player{width:30%;display:flex;flex-direction:column;align-items:center;gap:8px}
+.label{font-weight:600;color:var(--muted)}
+.tray{width:100%;height:48px;background:var(--glass);display:flex;align-items:center;justify-content:center;border-radius:8px;padding:6px;gap:8px}
+.tray .piece{width:28px;height:28px;border-radius:50%;box-shadow:0 2px 6px rgba(0,0,0,0.5)}
+.tray .blue{background:var(--blue)}
+.tray .red{background:var(--red)}
+.controls{display:flex;flex-direction:column;align-items:center;gap:10px}
+#status{color:var(--muted);font-weight:600}
+#restart{background:transparent;border:1px solid rgba(255,255,255,0.06);padding:8px 12px;border-radius:8px;color:var(--muted);cursor:pointer}
+.board-wrap{position:relative;display:flex;justify-content:center}
+.board{width:420px;height:360px;background:linear-gradient(180deg,#081420,#0b1424);border-radius:12px;padding:12px;display:grid;grid-template-columns:repeat(5,1fr);grid-template-rows:repeat(4,1fr);gap:10px;box-shadow:0 6px 30px rgba(2,6,23,0.6)}
+.cell{background:var(--panel);border-radius:6px;position:relative;overflow:hidden;border:2px solid rgba(200,200,200,0.18)}
+
+/* make grid lines light grey */
+.cell::before{content:'';position:absolute;inset:0;border-radius:6px;box-shadow:inset 0 0 0 2px rgba(200,200,200,0.18);pointer-events:none}
+
+.column-click-overlay{position:absolute;top:12px;left:12px;right:12px;bottom:12px;pointer-events:auto;z-index:20}
+.column-click-overlay:after{content:'';position:absolute;inset:0;border-radius:12px}
+.col-btn{background:transparent;border:0;cursor:pointer;display:block;height:100%;width:100%;border-radius:6px;transition:background 160ms}
+.col-btn:hover{background:rgba(255,255,255,0.02)}
+.col-btn:focus{outline:2px solid rgba(255,255,255,0.06)}
+.cell .slot{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:84%;height:84%;border-radius:50%;background:rgba(255,255,255,0.01);border:1px solid rgba(255,255,255,0.03);box-shadow:inset 0 6px 12px rgba(0,0,0,0.45);transition:transform 300ms cubic-bezier(.2,.9,.3,1)}
+.cell .piece{width:100%;height:100%;border-radius:50%;box-shadow:inset -6px -6px 18px rgba(0,0,0,0.35);position:absolute;left:50%;transform:translateX(-50%);transition:top 300ms cubic-bezier(.2,.9,.3,1)}
+.blue{background:var(--blue)}
+.red{background:var(--red)}
+.col-btn:active .tray-indicator{transform:translateY(2px)}
+.tray-indicator{height:44px;border-radius:8px;display:flex;align-items:center;justify-content:center;gap:6px}
+.hidden{display:none}
+.win {outline:4px solid rgba(255,255,255,0.06);box-shadow:0 0 0 6px rgba(255,255,255,0.02) inset}
+.win.high{outline-color: rgba(255,230,120,0.95);box-shadow:0 0 20px rgba(255,200,80,0.14);}
+.win .piece{box-shadow:0 8px 24px rgba(0,0,0,0.6), 0 0 24px rgba(255,240,200,0.08);transform:translate(-50%,-50%) scale(1.06)}
+
+/* Win banner */
+#winBanner{position:fixed;left:50%;top:16px;transform:translateX(-50%);background:linear-gradient(90deg,rgba(255,255,255,0.06),rgba(255,255,255,0.03));padding:12px 20px;border-radius:10px;color:#fff;font-weight:700;z-index:60;box-shadow:0 8px 40px rgba(0,0,0,0.6);backdrop-filter:blur(6px)}
+#winBanner.hidden{display:none}
+#winBanner.show{animation:pop 420ms cubic-bezier(.2,.9,.3,1);}
+@keyframes pop{0%{transform:translateX(-50%) scale(0.9);opacity:0}100%{transform:translateX(-50%) scale(1);opacity:1}}
+.flash {animation:flash 900ms forwards}
+@keyframes flash{0%{filter:brightness(1)}50%{filter:brightness(1.18)}100%{filter:brightness(1)}}
+
+/* smooth slide animation helper */
+.fall{transition:top 420ms cubic-bezier(.2,.9,.3,1)}
+
+.footer{opacity:0.6}
+
+.desc{margin-top:14px;text-align:center;color:var(--muted);font-size:13px}

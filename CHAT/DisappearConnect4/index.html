@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Disappear Connect 4</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app">
+    <h1 class="title">Disappear Connect 4</h1>
+
+    <section class="players">
+      <div class="player" id="player1">
+        <div class="label">Blue</div>
+        <div class="tray" id="tray1" aria-hidden="true"></div>
+      </div>
+
+      <div class="controls">
+        <div id="status">Blue's turn</div>
+        <button id="restart">Restart</button>
+      </div>
+
+      <div class="player" id="player2">
+        <div class="label">Red</div>
+        <div class="tray" id="tray2" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <section class="board-wrap">
+      <div class="board" id="board">
+        <!-- cells created by JS -->
+      </div>
+      <div class="column-click-overlay" id="overlay">
+        <!-- clickable column overlays inserted by JS -->
+      </div>
+    </section>
+
+  <div id="winBanner" class="hidden" role="status" aria-live="polite"></div>
+
+  <div class="desc" id="desc">Note: every 7th piece a player places removes their oldest piece and pieces above slide down.</div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
